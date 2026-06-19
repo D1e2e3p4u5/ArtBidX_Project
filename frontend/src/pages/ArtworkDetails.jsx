@@ -15,18 +15,21 @@ function ArtworkDetails() {
     // GATEKEEPER: Check if logged in
     const user = localStorage.getItem("currentUser");
     if (!user) {
-      // Added alert notification before redirecting
       alert("Please register or log in to view artwork details and place bids!");
       navigate("/register");
       return;
     }
 
-    axios.get(`http://localhost:5000/artworks`)
+    // POINT TO RENDER BACKEND
+    axios.get("https://artbidx-project.onrender.com/artworks")
       .then((res) => {
         const selectedArt = res.data.find((item) => item.id === parseInt(id));
         setArtwork(selectedArt ? { ...selectedArt, bids: selectedArt.bids || [] } : null);
       })
-      .catch(() => setMessage("❌ Server Error"));
+      .catch((err) => {
+        console.error(err);
+        setMessage("❌ Server Error: Unable to fetch data");
+      });
   }, [id, navigate]);
 
   useEffect(() => {
