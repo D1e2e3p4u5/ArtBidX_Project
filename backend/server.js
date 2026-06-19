@@ -2,7 +2,9 @@ const express = require("express");
 const cors = require("cors");
 const app = express();
 
-app.use(cors());
+app.use(cors({
+  origin: "https://art-bid-x-project.vercel.app" // Only allow your frontend
+}));
 app.use(express.json());
 
 let artworksArray = [
