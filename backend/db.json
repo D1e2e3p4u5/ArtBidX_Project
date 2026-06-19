@@ -1,0 +1,6 @@
+{
+  "artworks": [
+    { "id": 1, "title": "The Starry Night", "category": "Post-Impressionism", "image": "...", "currentBid": "1000" },
+    { "id": 2, "title": "Mona Lisa", "category": "High Renaissance", "image": "...", "currentBid": "5000" }
+  ]
+}
