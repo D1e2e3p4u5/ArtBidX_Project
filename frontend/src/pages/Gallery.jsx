@@ -7,7 +7,8 @@ function Gallery() {
   const [search, setSearch] = useState("");
 
   useEffect(() => {
-   axios.get("https://artbidx-project.onrender.com/artworks")
+    // Change localhost to your actual Render backend URL
+    axios.get("https://artbidx-project.onrender.com/artworks")
       .then((res) => setArtworks(res.data))
       .catch((err) => console.log(err));
   }, []);
