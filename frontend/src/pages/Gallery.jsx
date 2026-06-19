@@ -7,7 +7,7 @@ function Gallery() {
   const [search, setSearch] = useState("");
 
   useEffect(() => {
-    axios.get("http://localhost:5000/artworks")
+   axios.get("https://artbidx-project.onrender.com/artworks")
       .then((res) => setArtworks(res.data))
       .catch((err) => console.log(err));
   }, []);
